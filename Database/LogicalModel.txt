@@ -1,0 +1,30 @@
+Logical Model of DevTrack:
+
+
+User(__id_user__, name, email, password, cpf, photo, role_user, #id_notification, #id_phone, #id_address);
+
+Notification(__id_notification__, deliver_not);
+
+Phone(__id_phone__, ddd, ddi, phone_number);
+
+Address(__id_address__, country, state, city, zip_code, neighborhood, street, number, complement);
+
+Customer(__id_customer__, #id_user);
+
+Driver(__id_driver__, status, #id_user, #id_vehicle);
+
+Vehicle(__id_vehicle__, brand, model, plate);
+
+Order(__id_order__, payment_status, order_timestamp);
+
+Product(__id_product__, product_name, price);
+
+Order_Product(__id_order_product__, quantity, #id_order, #id_product);
+
+Package(__id_package__, #id_product, #id_warehouse, #id_driver);
+
+Warehouse(__id_warehouse__, name_warehouse, #id_address);
+
+Product_Warehouse(__id_product_warehouse__, qtd_in_stock, #id_product, #id_warehouse);
+
+
